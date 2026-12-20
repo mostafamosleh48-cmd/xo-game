@@ -40,6 +40,12 @@ body {
   letter-spacing: 0.02em;
 }
 
+.status {
+  font-size: 1.15rem;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
 /* 3×3 board */
 .board {
   display: grid;
@@ -80,6 +86,10 @@ body {
 
 .cell.o {
   color: var(--o-color);
+}
+
+.cell.win {
+  background: #fff3c4;
 }
 
 /* Restart button */
