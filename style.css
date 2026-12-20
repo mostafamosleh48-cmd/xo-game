@@ -1,0 +1,109 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --text: #2b2b2b;
+  --line: #d9d4c7;
+  --accent: #3b6ea5;
+  --x-color: #d9534f;
+  --o-color: #3b6ea5;
+  --cell-size: min(28vw, 120px);
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 3×3 board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell-size));
+  grid-template-rows: repeat(3, var(--cell-size));
+  gap: 6px;
+  padding: 6px;
+  background: var(--line);
+  border-radius: 12px;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: none;
+  border-radius: 8px;
+  font-size: calc(var(--cell-size) * 0.6);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cell:hover:empty {
+  background: #f8f6f1;
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* Marks, for script.js to add */
+.cell.x {
+  color: var(--x-color);
+}
+
+.cell.o {
+  color: var(--o-color);
+}
+
+/* Restart button */
+.restart {
+  padding: 0.7rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.restart:hover {
+  background: #325d8c;
+}
+
+.restart:active {
+  transform: scale(0.97);
+}
+
+.restart:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
