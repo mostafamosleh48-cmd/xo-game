@@ -9,6 +9,21 @@
 <body>
   <main class="game">
     <h1 class="title">Tic-Tac-Toe</h1>
+    <div class="scoreboard">
+      <div class="score score-x">
+        <span class="score-label">X</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score score-draw">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score score-o">
+        <span class="score-label">O</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </div>
+
     <p class="status" id="status" aria-live="polite">Player X's turn</p>
 
     <div class="board" id="board">
@@ -23,7 +38,10 @@
       <button class="cell" data-index="8" aria-label="Cell 9"></button>
     </div>
 
-    <button class="restart" id="restart">Restart</button>
+    <div class="controls">
+      <button class="restart" id="restart">Restart</button>
+      <button class="reset" id="reset">Reset score</button>
+    </div>
   </main>
 
   <script src="script.js"></script>

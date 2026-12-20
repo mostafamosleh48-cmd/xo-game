@@ -1,6 +1,12 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartBtn = document.getElementById("restart");
+const resetBtn = document.getElementById("reset");
+const scoreEls = {
+  X: document.getElementById("score-x"),
+  O: document.getElementById("score-o"),
+  draw: document.getElementById("score-draw"),
+};
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
@@ -11,6 +17,7 @@ const WIN_LINES = [
 let board = Array(9).fill("");
 let currentPlayer = "X";
 let gameOver = false;
+let scores = { X: 0, O: 0, draw: 0 };
 
 function handleCellClick(event) {
   const cell = event.currentTarget;
@@ -28,12 +35,14 @@ function handleCellClick(event) {
     gameOver = true;
     winningLine.forEach((i) => cells[i].classList.add("win"));
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    addPoint(currentPlayer);
     return;
   }
 
   if (board.every((value) => value !== "")) {
     gameOver = true;
     statusText.textContent = "It's a draw!";
+    addPoint("draw");
     return;
   }
 
@@ -47,6 +56,25 @@ function findWinningLine() {
   );
 }
 
+function addPoint(key) {
+  scores[key] += 1;
+  renderScores();
+}
+
+function renderScores() {
+  Object.keys(scores).forEach((key) => {
+    scoreEls[key].textContent = scores[key];
+  });
+}
+
+// Reset clears the score and starts a fresh round
+function resetScores() {
+  scores = { X: 0, O: 0, draw: 0 };
+  renderScores();
+  restartGame();
+}
+
+// Restart starts a new round and keeps the score
 function restartGame() {
   board = Array(9).fill("");
   currentPlayer = "X";
@@ -62,3 +90,4 @@ function restartGame() {
 
 cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
 restartBtn.addEventListener("click", restartGame);
+resetBtn.addEventListener("click", resetScores);
