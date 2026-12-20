@@ -89,7 +89,20 @@ body {
 }
 
 .cell.win {
-  background: #fff3c4;
+  background: #ffe27a;
+  animation: win-pop 0.4s ease;
+}
+
+@keyframes win-pop {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.win {
+    animation: none;
+  }
 }
 
 /* Restart button */
